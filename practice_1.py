@@ -53,14 +53,29 @@
 #
 # print(f"first sum of bonus: {manager1}")
 # print(f"second sum of bonus: {manager2}")
+#
+# def analyze_branches(target,*args):
+#     total_revenue = sum(args)
+#     successesful_stores = 0
+#     for store in args:
+#         if store > target:
+#             successesful_stores += 1
+#     print(f"ur total revenue: {total_revenue}")
+#     print(f"ur successesful stores: {successesful_stores}")
+# analyze_branches(50000,42000,53000)
+# print(suma,count)
 
-def analyze_branches(target,*args):
-    total_revenue = sum(args)
-    successesful_stores = 0
-    for store in args:
-        if store > target:
-            successesful_stores += 1
-    print(f"ur total revenue: {total_revenue}")
-    print(f"ur successesful stores: {successesful_stores}")
-analyze_branches(50000,42000,53000)
-print(suma,count)
+def premia(income, *args):
+    total = 0
+    for x in args:
+        if x < 10000:
+            total = 0;
+        elif 10000 < x < 50000:
+            total += x * 0.05
+        else:
+            total += x * 0.1
+
+    return total
+
+premia(5000, 12000, 60000, 8000)
+print(f"Premium: {premia}")
