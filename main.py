@@ -31,12 +31,25 @@
 # else:
 #     print("no")
 
-def converter(amount, r, fee_percent = 0):
-    total_suma = amount * r
-    fee = total_suma * fee_percent
-    return total_suma - fee
+# def converter(amount, r, fee_percent = 0):
+#     total_suma = amount * r
+#     fee = total_suma * fee_percent
+#     return total_suma - fee
+#
+# suma = 1000
+# rate = 45
+#
+# print(f"ur money is {converter(suma, rate, 0.03)}")
 
-suma = 1000
-rate = 45
+def bonus(suma_prodajiv,stavka_bonysy,minim_harant_bonus = 1500):
+    total = suma_prodajiv * stavka_bonysy
+    if total < minim_harant_bonus:
+        return minim_harant_bonus
+    else:
+        return total
 
-print(f"ur money is {converter(suma, rate, 0.03)}")
+manager1 = bonus(50000,0.05)
+manager2 = bonus(10000,0.05, 3000)
+
+print(f"first sum of bonus: {manager1}")
+print(f"second sum of bonus: {manager2}")
