@@ -5,13 +5,28 @@
 # a = calculate_expr(3)
 # print(a)
 
-def calculate_profit(rev, costs):
-    if costs > rev:
-        return rev - costs
+# def calculate_profit(rev, costs):
+#     if costs > rev:
+#         return rev - costs
+#
+#     return (rev - costs) - (rev - costs) * 0.18
+#
+# revenue = 500000
+# fixed_cost = 350000
+#
+# net_profit = calculate_profit(revenue, fixed_cost)
 
-    return (rev - costs) - (rev - costs) * 0.18
+def check_credit_score(income, debt):
+    if income <= 0:
+        return "refused: not enough funds"
+    credit_load = (debt / income) * 100
+    if credit_load > 40:
+        return "refused: high credit load"
+    else:
+        return "approved"
+print(check_credit_score(40000,18000))
 
-revenue = 500000
-fixed_cost = 350000
-
-net_profit = calculate_profit(revenue, fixed_cost)
+if check_credit_score(income, debt):
+    print("can u get loan")
+else:
+    print("no")
